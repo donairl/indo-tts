@@ -63,7 +63,7 @@ def generate_tts(text, friendly_speaker):
     lalu sintetis audio dengan TTS berdasarkan pilihan speaker.
     """
     original_key = reverse_mapping.get(friendly_speaker, "wibowo")
-    phoneme_text = g2p(text)
+    phoneme_text, _ = g2p.to_phoneme(text)
     print("Teks asli:", text)
     print("Hasil konversi fonem:", phoneme_text)
     command = (
